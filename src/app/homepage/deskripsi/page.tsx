@@ -45,7 +45,7 @@ const deskripsi = () => {
             <MotionSection
                 initX={40}
                 initY={0}
-                className="max-[942px]:w-full relative flex justify-between max-[900px]:flex-col max-[900px]:items-center w-[947px] mt-[120px] h-auto z-50">
+                className="max-[942px]:w-full relative flex justify-between max-[900px]:flex-col max-[900px]:items-center w-[947px] mt-[110px] h-auto z-50">
                 <div className="flex justify-center items-center max-md:w-[130px] max-md:h-[130px] w-[250.11px] h-[250.11px]">
                     <Image
                         src="/profilePicture10.jpg"
@@ -79,10 +79,20 @@ const deskripsi = () => {
                                 &gt; dimartamara1@gmail
                             </h1>
                         </div>
-                        <div className="w-[632px] h-[62px] max-md:h-[auto] max-md:mt-3 md:mt-[24px] flex items-center max-md:max-w-[320px] max-md:w-full">
+                        <div className="w-[632px] h-[62px] max-md:h-[auto] max-md:mt-3 md:mt-[20px] flex items-center max-md:max-w-[320px] max-md:w-full">
                             <h1 className="text-tulisanBiru font-medium text-justify text-[20px] max-md:text-[15px] leading-tight max-[900px]:text-justify">
                                 I&apos;m a student at University of Indonesia majoring in Computer Engineering. I have a huge passion in the field of technology, especially in software.
                             </h1>
+                        </div>
+                        <div className="w-full mt-[10px] md:mt-[20px] flex items-center max-[900px]:justify-center">
+                            <a
+                                href="/CV_Dimar_Ilham_Tamara.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-tulisanBiru/10 hover:bg-tulisanBiru/12 md2:drop-shadow-[0_0_100px_#00006E] backdrop-blur-xs rounded-[20px] py-3 px-4 inline-block text-center transition-transform duration-300 hover:scale-105 text-putih"
+                            >
+                                View My CV
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -91,7 +101,7 @@ const deskripsi = () => {
             <MotionSection
                 initX={-40}
                 initY={0}
-                className="relative flex max-md:mt-[15px] mt-[46px] w-[845px] h-[214px] max-[900px]:max-w-[650px] max-md:w-[330px] max-[900px]:w-full">
+                className="relative flex max-md:mt-[75px] mt-[85px] w-[845px] h-[214px] max-[900px]:max-w-[650px] max-md:w-[330px] max-[900px]:w-full">
                 <div className="max-[900px]:hidden w-[267px] h-[214px]">
                     <div className="h-[47px] flex items-center">
                         <h1 className="text-[55px] font-semibold text-putih">
