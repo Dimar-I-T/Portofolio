@@ -98,9 +98,15 @@ const Experience = ({ experiences }: ExperiencesProps) => {
                                                     <button
                                                         key={index2}
                                                         className="inline-flex items-center px-5 py-2 max-md:px-3 max-md:py-1 rounded-2xl bg-tulisanBiru/20 hover:bg-tulisanBiru/40 text-putih text-[15px] max-md:text-[12px] md:text-base font-medium transition-all hover:scale-103 backdrop-blur-sm w-fit cursor-pointer"
-                                                        onClick={() => {
-                                                            const el = document.getElementById(mergeWords(project));
-                                                            el?.scrollIntoView({ behavior: 'smooth' });
+                                                        onClick={(e) => {
+                                                            (e.currentTarget as HTMLButtonElement).blur();
+                                                            setTimeout(() => {
+                                                                const el = document.getElementById(mergeWords(project));
+                                                                if (el) {
+                                                                    const top = el.getBoundingClientRect().top + window.scrollY;
+                                                                    window.scrollTo({ top, behavior: 'smooth' });
+                                                                }
+                                                            }, 0);
                                                         }}
                                                         rel="noopener noreferrer"
                                                     >
