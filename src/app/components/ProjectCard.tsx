@@ -4,6 +4,7 @@ import NextImage from 'next/image';
 import { optimizeUrl } from '@/utils/cloudinary'
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
+import { mergeWords } from '@/utils/functions';
 
 export default function ProjectCard({ isi }: any) {
     const [isExpanded, setIsExpanded] = useState(false);
@@ -13,7 +14,8 @@ export default function ProjectCard({ isi }: any) {
 
     return (
         <div
-            className={`group relative w-full flex flex-col lg:flex-row gap-10 bg-tulisanBiru/10 md:drop-shadow-[0_0_80px_rgba(0,0,110,0.3)] backdrop-blur-md rounded-[32px] p-6 md:p-10 lg:p-12 overflow-hidden transition-all duration-700 ease-in-out ${isExpanded ? 'max-h-[3000px]' : 'max-h-[600px]'
+            id={mergeWords(isi.judul)}
+            className={`group relative w-full flex flex-col lg:flex-row gap-10 bg-tulisanBiru/10 backdrop-blur-xs rounded-[32px] p-6 md:p-10 lg:p-12 overflow-hidden transition-all duration-700 ease-in-out ${isExpanded ? 'max-h-[3000px]' : 'max-h-[600px]'
                 }`}
         >
 
@@ -44,7 +46,7 @@ export default function ProjectCard({ isi }: any) {
 
                     <div className="flex flex-wrap gap-3 mt-2">
                         {isi.tool_logo_url.map((logo: any, index1: any) => (
-                            <div key={index1} className="p-2 bg-putih/5 rounded-xl backdrop-blur-md">
+                            <div key={index1} className="p-2 bg-putih/5 rounded-xl">
                                 <NextImage
                                     blurDataURL={optimizeUrl(logo)}
                                     placeholder='blur'

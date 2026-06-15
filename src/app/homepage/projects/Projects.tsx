@@ -32,7 +32,7 @@ const Projects = ({ projects }: ProjectsProps) => {
     }, [projects, sort]);
 
     return (
-        <div className="relative max-[900px]:mt-[50px] flex flex-col w-full h-auto mt-[109px] gap-10 justify-center max-[900px]:w-fullz">
+        <div className="relative max-[900px]:mt-[50px] flex flex-col w-full h-auto mt-[109px] gap-10 justify-center max-[900px]:w-full">
             <div
                 className="flex justify-center items-center w-full h-[55px]">
                 <h1 className="text-[55px] max-[900px]:text-[35px] text-putih font-semibold">

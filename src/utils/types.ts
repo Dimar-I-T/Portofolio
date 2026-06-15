@@ -27,3 +27,43 @@ export interface Project {
     image_url: string[], 
     tool_logo_url: string[] 
 }
+
+export interface ExperienceRaw {
+    organization_id: number,
+    main_organization_name: string,
+    icon_url: string,
+    role_name: string,
+    organization_name: string,
+    start_date: string,
+    end_date?: string | null,
+    description: string,
+    project_name: string
+};
+
+export interface ExperienceClean {
+    organization_id: number,
+    main_organization_name: string,
+    icon_url: string,
+    role_name: string,
+    organization_name: string,
+    start_date: string,
+    end_date?: string | null,
+    description: string,
+    project_name: string[]
+};
+
+export interface ExperienceChild {
+    role_name: string,
+    organization_name: string,
+    start_date: string,
+    end_date?: string | null,
+    description: string,
+    project_name: string[]
+};
+
+export interface ExperienceParent {
+    organization_id: number,
+    main_organization_name: string,
+    icon_url: string,
+    experiences: ExperienceChild[]
+};

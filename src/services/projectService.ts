@@ -1,27 +1,10 @@
 import { Pool } from "pg";
 import { ProjectRaw, Project } from "@/utils/types";
+import { removeRN, separateAndClean, cleanDate } from "@/utils/functions";
 
 const pool = new Pool({
     connectionString: process.env.DB_URL,
 });
-
-function separateAndClean(str: string, splitter: string | RegExp): string[] {
-    let strArr: string[] = str.split(splitter);
-    strArr = strArr.map((x: string) => x.replace(/^\s+|\s+$/gm, ''));
-    strArr = strArr.filter((x: string) => x.length > 0);
-    return strArr;
-}
-
-function removeRN(str: string): string {
-    return str.replace(/\r\n/g, '').replace(/^\s+|\s+$/gm, '');;
-}
-
-function cleanDate(rawDate: Date): string {
-    const month: string[] = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const monthNum: number = rawDate.getMonth();
-    const date: string = month[monthNum] + " " + rawDate.getFullYear();
-    return date;
-}
 
 export async function getProjects(category: string = '') {
     try {

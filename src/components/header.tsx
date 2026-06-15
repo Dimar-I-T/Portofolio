@@ -3,12 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { FC, useEffect, useRef } from "react";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const Navbar: FC = () => {
     const router = useRouter();
     const [ditekan, setDitekan] = useState<boolean>(false);
     const [visible, setVisible] = useState<boolean>(true);
+    const pathname = usePathname();
+    const isLandingPage = pathname === "/";
+    const [hamburgerOpen, setHamburgerOpen] = useState<boolean>(false);
     const lastScrollY = useRef<number>(0);
     const tujuan = ['', 'Competitive Programming', 'Web Development', 'Game & App Development', 'Mathematics'];
     const tujuanAsli = ['competitive-programming', 'web-development', 'game-development', 'mathematics'];
@@ -26,6 +29,7 @@ const Navbar: FC = () => {
             } else if (currentScrollY > lastScrollY.current && currentScrollY > 80) {
                 setVisible(false);
                 setDitekan(false);
+                setHamburgerOpen(false);
             }
 
             lastScrollY.current = currentScrollY;
@@ -50,41 +54,54 @@ const Navbar: FC = () => {
                     </Link>
                 </div>
 
-                <div className="flex flex-row gap-8 justify-center items-center">
-                    <div className="w-[100px] max-md:items-end max-md:w-[50px] h-auto flex flex-col items-center">
+                <div className="flex flex-row gap-8 justify-center items-center max-md:hidden">
+                    {isLandingPage && <div className="w-[100px] h-auto flex flex-col items-center">
+                        <button
+                            onClick={() => {
+                                const el = document.getElementById('experience-section');
+                                el?.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                            className="rounded-2xl px-3 w-[115px] flex justify-between h-[35px] bg-tulisanBiru/20 hover:bg-tulisanBiru/22">
+                            <div className="w-full h-full flex justify-center items-center">
+                                <h1 className="text-[20px] text-center font-medium text-putih">
+                                    Experience
+                                </h1>
+                            </div>
+                        </button>
+                    </div>}
+
+                    <div className="w-[100px] h-auto flex flex-col items-center">
                         <button
                             onClick={() => {
                                 const el = document.getElementById('projects-section');
                                 el?.scrollIntoView({ behavior: 'smooth' });
                             }}
-                            className="rounded-2xl px-3 max-md:px-2 w-[115px] max-md:w-[80px] max-md:scale-90 flex 
-justify-between h-[35px] max-md:h-[30px] bg-tulisanBiru/20 hover:bg-tulisanBiru/22">
+                            className="rounded-2xl px-3 w-[115px] flex justify-between h-[35px] bg-tulisanBiru/20 hover:bg-tulisanBiru/22">
                             <div className="w-full h-full flex justify-center items-center">
-                                <h1 className="text-[20px] text-center font-medium text-putih max-md:text-[15px]">
+                                <h1 className="text-[20px] text-center font-medium text-putih">
                                     Projects
                                 </h1>
                             </div>
                         </button>
                     </div>
 
-                    <div className="w-[100px] max-md:mr-5 max-md:items-end max-md:w-[50px] md:mr-15 h-auto flex flex-col items-center">
+                    <div className="w-[100px] mr-15 h-auto flex flex-col items-center">
                         <button
                             onClick={handleClick}
-                            className="rounded-2xl px-3 w-[115px] max-md:px-1 max-md:scale-90 flex 
-                        justify-between max-md:justify-center max-md:gap-2 h-[35px] max-md:h-[30px] bg-tulisanBiru/20 max-md:w-[80px] hover:bg-tulisanBiru/22">
+                            className="rounded-2xl px-3 w-[115px] flex justify-between h-[35px] bg-tulisanBiru/20 hover:bg-tulisanBiru/22">
                             <div className="w-auto h-full flex items-center">
-                                <h1 className="text-[20px] font-medium text-putih max-md:text-[15px]">
+                                <h1 className="text-[20px] font-medium text-putih">
                                     Skills
                                 </h1>
                             </div>
-                            <div className="w-auto max-md:hidden scale-x-180 mr-1 h-auto mb-[2px] max-md:mb-[1px] flex items-center">
-                                <h1 className="text-[20px] font-light text-[putih] max-md:text-[13px]">
+                            <div className="w-auto scale-x-180 mr-1 h-auto mb-[2px] flex items-center">
+                                <h1 className="text-[20px] font-light text-[putih]">
                                     v
                                 </h1>
                             </div>
                         </button>
 
-                        {ditekan && <div className="absolute mt-11 py-2 w-[220px] max-md:w-[170px] bg-tulisanBiru/20 backdrop-blur-xs rounded-[20px] size-full inline-block text-center transition-transform duration-300 h-auto">
+                        {ditekan && <div className="absolute mt-11 py-2 w-[220px] bg-tulisanBiru/20 backdrop-blur-xs rounded-[20px] size-full inline-block text-center transition-transform duration-300 h-auto">
                             <div className="w-full gap-y-1 h-auto flex flex-col">
                                 {tujuan.map((isi, indeks) => (
                                     <button key={indeks}
@@ -92,9 +109,8 @@ justify-between h-[35px] max-md:h-[30px] bg-tulisanBiru/20 hover:bg-tulisanBiru/
                                             router.push(`/${tujuanAsli[indeks - 1]}`)
                                             setDitekan(false);
                                         }}
-
                                         className="hover:bg-tulisanBiru/20 rounded-[20px] size-full inline-block drop-shadow-2xl text-center transition-transform duration-300 hover:scale-105">
-                                        <h1 className="text-[17px] max-md:text-[13px] font-medium text-putih">
+                                        <h1 className="text-[17px] font-medium text-putih">
                                             {isi}
                                         </h1>
                                     </button>
@@ -102,6 +118,60 @@ justify-between h-[35px] max-md:h-[30px] bg-tulisanBiru/20 hover:bg-tulisanBiru/
                             </div>
                         </div>}
                     </div>
+                </div>
+
+                <div className="hidden max-md:flex items-center mr-3">
+                    <button
+                        onClick={() => setHamburgerOpen(prev => !prev)}
+                        className="flex flex-col justify-center items-center gap-[5px] w-[36px] h-[36px] rounded-xl bg-tulisanBiru/20 hover:bg-tulisanBiru/30 p-2"
+                    >
+                        <span className={`block w-full h-[2px] bg-putih rounded-full transition-all duration-300 ${hamburgerOpen ? "rotate-45 translate-y-[7px]" : ""}`} />
+                        <span className={`block w-full h-[2px] bg-putih rounded-full transition-all duration-300 ${hamburgerOpen ? "opacity-0" : ""}`} />
+                        <span className={`block w-full h-[2px] bg-putih rounded-full transition-all duration-300 ${hamburgerOpen ? "-rotate-45 -translate-y-[7px]" : ""}`} />
+                    </button>
+
+                    {hamburgerOpen && (
+                        <div className="absolute top-[56px] right-2 py-2 w-[180px] bg-tulisanBiru/20 backdrop-blur-xs rounded-[20px] flex flex-col gap-y-1">
+                            {isLandingPage && <button
+                                onClick={() => {
+                                    const el = document.getElementById('experience-section');
+                                    el?.scrollIntoView({ behavior: 'smooth' });
+                                    setHamburgerOpen(false);
+                                }}
+                                className="hover:bg-tulisanBiru/20 rounded-[20px] px-4 py-2 text-center transition-transform duration-300 hover:scale-105">
+                                <h1 className="text-[15px] font-medium text-putih">Experience</h1>
+                            </button>}
+                            <button
+                                onClick={() => {
+                                    const el = document.getElementById('projects-section');
+                                    el?.scrollIntoView({ behavior: 'smooth' });
+                                    setHamburgerOpen(false);
+                                }}
+                                className="hover:bg-tulisanBiru/20 rounded-[20px] px-4 py-2 text-center transition-transform duration-300 hover:scale-105">
+                                <h1 className="text-[15px] font-medium text-putih">Projects</h1>
+                            </button>
+                            <button
+                                onClick={() => setDitekan(prev => !prev)}
+                                className="hover:bg-tulisanBiru/20 rounded-[20px] px-4 py-2 text-center transition-transform duration-300 hover:scale-105">
+                                <h1 className="text-[15px] font-medium text-putih">Skills ▾</h1>
+                            </button>
+                            {ditekan && (
+                                <div className="flex flex-col gap-y-1 px-2 pb-1">
+                                    {tujuan.slice(1).map((isi, indeks) => (
+                                        <button key={indeks}
+                                            onClick={() => {
+                                                router.push(`/${tujuanAsli[indeks]}`);
+                                                setDitekan(false);
+                                                setHamburgerOpen(false);
+                                            }}
+                                            className="hover:bg-tulisanBiru/20 rounded-[16px] px-3 py-1 text-center transition-transform duration-300 hover:scale-105">
+                                            <h1 className="text-[13px] font-medium text-putih">{isi}</h1>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
